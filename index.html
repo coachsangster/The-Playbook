@@ -358,6 +358,24 @@ footer p,footer a{color:#8C887F}
   .bio-grid{grid-template-columns:1fr;gap:2rem}
   .bio-photo{max-width:360px;margin:0 auto}
 }
+
+/* HERO PHOTO BESIDE THE POINTS ON PHONES */
+@media(max-width:899px){
+  .hero-coach{float:right;width:42%;max-width:190px;margin:1rem -.25rem .5rem .75rem}
+  .hero-coach:before{top:0;width:140%}
+  .hero-coach img{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+  .hero-coach figcaption{margin-top:-1.1rem;font-size:14px;text-align:center}
+  .hero-coach figcaption span{font-size:9px;letter-spacing:.12em}
+  .hero-points{display:flow-root;margin-top:1rem}
+  .hero-points li{padding:.7rem 0 .7rem 1.6rem}
+  .hero-points b{font-size:15px}
+  .hero-points span{font-size:14px}
+  .value-stack{clear:both}
+}
+@media(min-width:900px){
+  .hero-coach{width:58%;max-width:760px;right:-6%}
+  .hero-coach figcaption{bottom:4%;left:4%}
+}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -416,7 +434,7 @@ document.addEventListener('click', function (e) {
   <div class="hero-copy">
   <div class="tag">Coach Sangster · Online Coaching Program</div>
   <h1><span class="ln">It was never your effort</span><em>It was the plan</em></h1>
-  <figure class="hero-coach"><img src="coach_hero.webp" alt="William Sangster, your coach" width="640" height="1000" fetchpriority="high"><figcaption>William Sangster<span>Your coach</span></figcaption></figure>
+  <figure class="hero-coach"><img src="coach_hero.webp" alt="William Sangster, your coach" width="760" height="866" fetchpriority="high"><figcaption>William Sangster<span>Your coach</span></figcaption></figure>
   <ul class="hero-points">
     <li><b>A coach who still trains</b><span>Not an algorithm</span></li>
     <li><b>Main lifts set from your strength test</b><span>Accessories guided by effort</span></li>
