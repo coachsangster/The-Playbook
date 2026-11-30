@@ -314,6 +314,50 @@ footer{padding-bottom:5rem}
 #section-guarantee [style*="#444440"]{color:#8C887F!important}
 .guarantee p{color:#A8A49A}
 footer p,footer a{color:#8C887F}
+
+/* HERO WITH COACH */
+.hero{padding-bottom:3rem}
+.hero-grid{position:relative;z-index:1}
+.hero-coach{position:relative;margin:.5rem auto 0;max-width:380px}
+.hero-coach:before{content:"";position:absolute;left:50%;top:6%;width:120%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(201,168,76,.30) 0%,rgba(201,168,76,.10) 38%,transparent 66%);z-index:-1}
+.hero-coach img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
+.hero-coach figcaption{margin-top:-2.6rem;position:relative;font-family:var(--fd);font-size:20px;color:var(--white);font-weight:700}
+.hero-coach figcaption span{display:block;font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+@media(min-width:900px){
+  .hero{text-align:left;padding:4rem 2rem 0}
+  .hero-grid{max-width:1120px;margin:0 auto;min-height:680px}
+  .hero-copy{width:54%;padding-bottom:4rem}
+  .hero h1{margin-left:0;font-size:clamp(44px,4.6vw,60px)}
+  .hero-coach{position:absolute;right:-2%;bottom:0;width:50%;max-width:600px;margin:0}
+  .hero-coach img{-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+  .hero-coach figcaption{position:absolute;left:2%;bottom:18%;margin:0;text-align:left;background:rgba(15,15,14,.78);border-left:3px solid var(--gold);padding:.6rem 1rem}
+  .hero-points,.value-stack,.hero-guar{margin-left:0!important;margin-right:0!important}
+  .hero-cta{text-align:left}
+  .hero-guar,.hero-fine{text-align:left}
+}
+/* TRUST LINE UNDER BUTTONS */
+.cta-trust{max-width:420px;margin:1rem auto 0;text-align:center;position:relative;z-index:1}
+.ct-guar{font-size:14px;line-height:1.5;color:#5E5D57;margin:1rem auto 0;max-width:360px}
+.ct-quote{font-family:var(--fd);font-style:italic;font-size:16px;line-height:1.5;color:var(--off-black);margin-top:.9rem}
+.ct-name{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7D5F12;margin-top:.3rem}
+.close-section .ct-guar,.bio-section .ct-guar{color:#CFCBC2}
+.close-section .ct-quote{color:var(--white)}
+.close-section .ct-name{color:var(--gold)}
+.same-lifts .cta-trust{margin-top:0}
+/* BIO */
+.bio-section{background:var(--off-black);padding:5rem 2rem;border-top:1px solid rgba(201,168,76,.18)}
+.bio-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.bio-photo{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(201,168,76,.35)}
+.bio-copy p{color:#CFCBC2;font-size:16px;line-height:1.7;margin-bottom:1rem}
+.bio-lifts{list-style:none;display:flex;gap:2rem;margin:1.5rem 0;padding:1rem 0;border-top:1px solid rgba(201,168,76,.18);border-bottom:1px solid rgba(201,168,76,.18)}
+.bio-lifts li{display:flex;flex-direction:column;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#A8A49A}
+.bio-lifts b{font-family:var(--fd);font-size:30px;color:var(--gold);letter-spacing:0;line-height:1.1}
+.bio-copy .bio-certs{font-size:13px;color:#A8A49A;margin-bottom:1.75rem}
+@media(max-width:760px){
+  .bio-section{padding:3.5rem 1.25rem}
+  .bio-grid{grid-template-columns:1fr;gap:2rem}
+  .bio-photo{max-width:360px;margin:0 auto}
+}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -350,7 +394,7 @@ document.addEventListener('click', function (e) {
 <!-- NAV -->
 <nav>
   <div class="nav-logo">The <span>Playbook</span></div>
-  <a href="#buy" class="nav-btn">Get Started</a>
+  <a href="#buy" class="nav-btn">Claim a Founding Spot</a>
 </nav>
 
 <!-- JUMP NAV -->
@@ -362,14 +406,17 @@ document.addEventListener('click', function (e) {
   <a href="#section-community">The Unit</a>
   <a href="#section-faq">FAQ</a>
   <a href="#section-guarantee">Guarantee</a>
-  <a href="#buy" class="nav-buy">Get Started</a>
+  <a href="#section-coach">Your Coach</a>
+  <a href="#buy" class="nav-buy">Claim a Founding Spot</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-grid">
+  <div class="hero-copy">
   <div class="tag">Coach Sangster · Online Coaching Program</div>
   <h1><span class="ln">It was never your effort</span><em>It was the plan</em></h1>
-  <figure class="hero-photo"><img src="training_squat.jpg" alt="Coach Sangster squatting in the rack" width="1080" height="1350" fetchpriority="high"></figure>
+  <figure class="hero-coach"><img src="coach_hero.webp" alt="William Sangster, your coach" width="640" height="1000" fetchpriority="high"><figcaption>William Sangster<span>Your coach</span></figcaption></figure>
   <ul class="hero-points">
     <li><b>A coach who still trains</b><span>Not an algorithm</span></li>
     <li><b>Main lifts set from your strength test</b><span>Accessories guided by effort</span></li>
@@ -394,6 +441,8 @@ document.addEventListener('click', function (e) {
   <div class="hero-cta"><a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta" id="buy">Claim a Founding Spot</a></div>
   <p class="hero-guar">Log 12 sessions in your first 30 days. Not for you? Your first month back.</p>
   <p class="hero-fine">25 founding spots · Locked in for as long as you stay · $89 from January 1</p>
+  </div>
+  </div>
 </section>
 
 <!-- PROOF STRIP -->
@@ -401,6 +450,15 @@ document.addEventListener('click', function (e) {
   <div class="ps-stats"><span><b>19</b> years under the bar</span><span><b>5</b> years coaching</span></div>
   <p class="ps-quote">"Since working with William I've hit PRs I never thought possible."</p>
   <p class="ps-name">Jason T.</p>
+</section>
+
+<!-- SAME LIFTS -->
+<section class="same-lifts">
+  <h2><span class="ln">Not new workouts every week</span><em>The same lifts, getting heavier</em></h2>
+  <p>Squat, bench and deadlift, three days a week. Your numbers go up as you earn it, and every block builds on the last.</p>
+  <img class="relay-shot" loading="lazy" src="relay_squat.jpg" onerror="this.remove()" alt="Back squat in the Relay app: last week 234 lb, this week 252 lb, set from a 360 lb 1RM">
+  <a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta">Claim a Founding Spot</a>
+  <div class="cta-trust"><p class="ct-guar">Log 12 sessions in your first 30 days. Not for you? Your first month back.</p><p class="ct-quote">"The gap between what I knew and what I actually learned was bigger than I expected."</p><p class="ct-name">Dillon G.</p></div>
 </section>
 
 <!-- PROBLEM -->
@@ -449,14 +507,6 @@ document.addEventListener('click', function (e) {
       </div>
     </div>
   </div>
-</section>
-
-<!-- SAME LIFTS -->
-<section class="same-lifts">
-  <h2><span class="ln">Not new workouts every week</span><em>The same lifts, getting heavier</em></h2>
-  <p>Squat, bench and deadlift, three days a week. Your numbers go up as you earn it, and every block builds on the last.</p>
-  <img class="relay-shot" loading="lazy" src="relay_squat.jpg" onerror="this.remove()" alt="Back squat in the Relay app: last week 234 lb, this week 252 lb, set from a 360 lb 1RM">
-  <a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta">Claim a Founding Spot</a>
 </section>
 
 <!-- COMPARE -->
@@ -568,7 +618,8 @@ document.addEventListener('click', function (e) {
       <div class="stat"><div class="stat-n">3</div><div class="stat-l">Strength days a week</div></div>
     </div>
   </div>
-  <div style="text-align:center;margin-top:2.5rem;"><a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta">Claim a Founding Spot</a></div>
+  <div style="text-align:center;margin-top:2.5rem;padding:0 1.25rem 5rem;"><a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta">Claim a Founding Spot</a>
+  <div class="cta-trust"><p class="ct-guar">Log 12 sessions in your first 30 days. Not for you? Your first month back.</p><p class="ct-quote">"Knowing my form and technique were solid made me trust my training in a way I never had before."</p><p class="ct-name">Ethan</p></div></div>
 </section>
 
 <!-- COMMUNITY -->
@@ -593,24 +644,6 @@ document.addEventListener('click', function (e) {
       </div>
     </div>
     <p style="font-size:14px;color:#6a6a64;font-style:italic;line-height:1.6;">The Unit is not a bonus feature. It is part of why the work sticks.</p>
-  </div>
-</section>
-
-<!-- CHALLENGE -->
-<section style="background:#F0EDE6;border-bottom:1px solid var(--border-l);">
-  <div class="wrap" style="padding:2.5rem 2rem;">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
-      <div style="flex:1;min-width:240px;">
-        <span class="eyebrow">Not ready for monthly?</span>
-        <h2 style="font-size:clamp(20px,3vw,28px);margin-bottom:.5rem;">Start with the 28-day Ground Work Challenge</h2>
-        <p style="font-size:15px;color:var(--muted);line-height:1.65;">28 days. Three strength days plus two bonus days a week. Two weeks to find your real numbers, two weeks to start building on them. One payment, no subscription.</p>
-      </div>
-      <div class="challenge-price" style="text-align:center;flex-shrink:0;">
-        <div style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:18px;color:var(--gold);">$</sup>49</div>
-        <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time</div>
-        <a href="https://www.relayathletic.com/c/coachsangster/checkout/0f014f68-442e-43e3-9ba1-87aee75c808c" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -688,10 +721,10 @@ document.addEventListener('click', function (e) {
 
 <!-- CLOSE -->
 <section class="close-section">
-  <div class="close-coach"><img src="coach_headshot.jpg" alt="William Sangster, your coach" width="216" height="270" loading="lazy"><span>William Sangster, your coach</span></div>
   <h2 class="light"><span class="ln">Stop planning</span><em>Start lifting</em></h2>
   <p>25 founding spots at $62 CAD a month, locked in for as long as you stay. $89 from January 1. Cancel anytime.</p>
   <a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta">Claim a Founding Spot</a>
+  <div class="cta-trust"><p class="ct-quote">"If you've hit a plateau or you're just starting out, having a coach saves you time."</p><p class="ct-name">Gerrard</p></div>
   <div style="height:0"></div>
   <div class="guarantee">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -699,6 +732,43 @@ document.addEventListener('click', function (e) {
       <polyline points="9 12 11 14 15 10"/>
     </svg>
     <p>Built by a coach with 19 years under the bar and 5 years coaching, who still trains every week. Log 12 sessions in your first 30 days. If it isn't for you, get your first month back. That is the Show Me the Work Guarantee.</p>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section style="background:#F0EDE6;border-bottom:1px solid var(--border-l);">
+  <div class="wrap" style="padding:2.5rem 2rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:240px;">
+        <span class="eyebrow">Not ready for monthly?</span>
+        <h2 style="font-size:clamp(20px,3vw,28px);margin-bottom:.5rem;">Start with the 28-day Ground Work Challenge</h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.65;">28 days. Three strength days plus two bonus days a week. Two weeks to find your real numbers, two weeks to start building on them. One payment, no subscription.</p>
+      </div>
+      <div class="challenge-price" style="text-align:center;flex-shrink:0;">
+        <div style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:18px;color:var(--gold);">$</sup>49</div>
+        <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time</div>
+        <a href="https://www.relayathletic.com/c/coachsangster/checkout/0f014f68-442e-43e3-9ba1-87aee75c808c" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio-section" id="section-coach">
+  <div class="bio-grid">
+    <img class="bio-photo" src="coach_bio.jpg" alt="William Sangster in a Coach Sangster shirt" width="720" height="900" loading="lazy">
+    <div class="bio-copy">
+      <span class="eyebrow">Your coach</span>
+      <h2 class="light">William Sangster</h2>
+      <div class="rule"></div>
+      <p>I've been under the bar for 19 years and coaching for 5. I'm a dad, I train in Winnipeg, and I still follow a written plan every week, the same way you will.</p>
+      <p>I coach in person at The Vault in Fort Whyte. The Playbook is how I bring that same programming to men who can't train in my gym.</p>
+      <p>My job is to write the plan, keep it honest and keep you moving forward. Your job is to show up and lift.</p>
+      <ul class="bio-lifts"><li><b>360</b>Squat</li><li><b>315</b>Bench</li><li><b>506</b>Deadlift</li></ul>
+      <p class="bio-certs">Certified through ISSA, Mike Robertson's Complete Coach, Strength System International (Levels 1 to 3), Pre-Script and NCI Nutrition.</p>
+      <a href="https://www.relayathletic.com/c/coachsangster/checkout/e10178e9-72b4-46cb-9c00-fc4bfa2768ad" class="btn-cta">Claim a Founding Spot</a>
+      <p class="ct-guar" style="text-align:left;margin-left:0">Log 12 sessions in your first 30 days. Not for you? Your first month back.</p>
+    </div>
   </div>
 </section>
 
@@ -710,7 +780,7 @@ document.addEventListener('click', function (e) {
 <script>
 (function() {
   const links = document.querySelectorAll('.jump-nav a');
-  const sections = ['section-program','section-blocks','section-how','section-results','section-community','section-faq','section-guarantee','buy'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['section-program','section-blocks','section-how','section-results','section-community','section-faq','section-guarantee','section-coach'].map(id => document.getElementById(id)).filter(Boolean);
   function onScroll() {
     let current = '';
     sections.forEach(sec => {
