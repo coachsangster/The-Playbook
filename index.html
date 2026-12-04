@@ -849,5 +849,23 @@ document.addEventListener('click', function (e) {
 </script>
 
 <script>document.getElementById('guide-link')?.addEventListener('click',function(){try{fbq('track','Lead',{content_name:'10 Rules guide'});}catch(e){}});</script>
+<script>
+/* Taps on the checkout note or the sticky bar go to checkout too (Clarity showed dead clicks there) */
+(function(){
+  function linkFor(el){
+    var box=el.closest('.sticky-cta'); if(box) return box.querySelector('a');
+    var a=el.previousElementSibling; while(a && a.tagName!=='A'){a=a.previousElementSibling}
+    return a;
+  }
+  document.querySelectorAll('.cta-steps').forEach(function(p){
+    var a=linkFor(p); if(!a) return;
+    p.style.cursor='pointer';
+    p.addEventListener('click',function(){a.click()});
+  });
+  var bar=document.querySelector('.sticky-cta');
+  if(bar){var info=bar.querySelector('div'); var a=bar.querySelector('a');
+    if(info&&a){info.style.cursor='pointer'; info.addEventListener('click',function(){a.click()});}}
+})();
+</script>
 </body>
 </html>
