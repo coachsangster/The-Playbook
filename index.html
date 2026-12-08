@@ -131,6 +131,7 @@ nav {
 }
 .btn-cta::before, .jump-nav .nav-buy::before, .sticky-cta a::before { content: ""; position: absolute; inset: -14px -16px; }
 .jump-nav .nav-buy, .sticky-cta a { position: relative; }
+.btn-more::before { content: ""; position: absolute; inset: -14px -16px; }
 .btn-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
 .hero-fine { margin-top: .875rem; font-size: 12px; color: #444440; letter-spacing: .06em; text-transform: uppercase; position: relative; z-index: 1; }
 
@@ -418,9 +419,11 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="relayathletic.com"][href*="/checkout/"], a[href*="buy.stripe.com"]');
   if (!a || !window.fbq) return;
   var challenge = a.href.indexOf('0f014f68') !== -1 || a.href.indexOf('8x2bJ0fHFghX6Qj1Sk48003') !== -1;
+  var size = a.href.indexOf('fZu7sKfHF0iZgqT8gI48004') !== -1;
+  var home = a.href.indexOf('8x28wOanl0iZ1vZ2Wo48005') !== -1;
   fbq('track', 'InitiateCheckout', {
-    content_name: challenge ? 'Ground Work Challenge' : 'The Playbook Founding',
-    value: challenge ? 49 : 62,
+    content_name: size ? 'The Size Playbook' : home ? 'Home Ground' : challenge ? 'Ground Work Challenge' : 'The Playbook Founding',
+    value: size ? 39 : home ? 29 : challenge ? 49 : 62,
     currency: 'CAD'
   });
 });
@@ -788,6 +791,40 @@ document.addEventListener('click', function (e) {
         <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
         <a href="https://buy.stripe.com/8x2bJ0fHFghX6Qj1Sk48003" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
         <p class="cta-steps" style="max-width:240px">Pay now, then set up your app in 2 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE PLANS -->
+<section id="section-more" style="background:#F0EDE6;border-bottom:1px solid var(--border-l);">
+  <div class="wrap" style="padding:2.5rem 2rem;">
+    <span class="eyebrow">More ways to train</span>
+    <h2 style="font-size:clamp(20px,3vw,28px);margin-bottom:1.5rem;">14-week plans, one payment</h2>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;background:var(--white);border:1px solid var(--border-l);border-radius:6px;padding:1.75rem;display:flex;flex-direction:column;">
+        <span class="eyebrow">The Size Playbook</span>
+        <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.6vw,26px);margin:.25rem 0 .5rem;">Built for size, written by a coach who still trains</h3>
+        <p style="font-size:15px;color:var(--muted);line-height:1.65;">You've been training, but the mirror hasn't changed much. The Size Playbook gives you 14 weeks with one goal: more muscle.</p>
+        <ul style="font-size:14px;color:var(--off-black);line-height:1.5;margin:.75rem 0 1.25rem 1.1rem;"><li style="margin-top:.35rem;">4 or 6 days a week, your choice</li><li style="margin-top:.35rem;">Built for a commercial gym</li><li style="margin-top:.35rem;">A video demo for every exercise</li><li style="margin-top:.35rem;">Warm-ups with extra options for a tight low back or cranky shoulders</li><li style="margin-top:.35rem;">You pick your weights, guided by how hard each set should feel</li><li style="margin-top:.35rem;">One payment of $39 + tax, no subscription</li></ul>
+        <div style="margin-top:auto;text-align:center;">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:16px;color:var(--gold);">$</sup>39</div>
+          <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
+          <a href="https://buy.stripe.com/fZu7sKfHF0iZgqT8gI48004" class="btn-more" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;position:relative;">Get The Size Playbook</a>
+          <p class="cta-steps" style="max-width:240px;margin-left:auto;margin-right:auto;">Pay now, then set up your app in 2 minutes.</p>
+        </div>
+      </div>
+      <div style="flex:1;min-width:260px;background:var(--white);border:1px solid var(--border-l);border-radius:6px;padding:1.75rem;display:flex;flex-direction:column;">
+        <span class="eyebrow">Home Ground</span>
+        <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.6vw,26px);margin:.25rem 0 .5rem;">A real plan for the gym in your house</h3>
+        <p style="font-size:15px;color:var(--muted);line-height:1.65;">No commute, no waiting for equipment, no guessing what to do next. Home Ground gives you 14 weeks of full body training, 3 days a week.</p>
+        <ul style="font-size:14px;color:var(--off-black);line-height:1.5;margin:.75rem 0 1.25rem 1.1rem;"><li style="margin-top:.35rem;">All you need is dumbbells up to 50 lb and a bench that inclines</li><li style="margin-top:.35rem;">A video demo for every exercise</li><li style="margin-top:.35rem;">Warm-ups and cooldowns built into every session</li><li style="margin-top:.35rem;">You pick your weights, guided by how hard each set should feel</li><li style="margin-top:.35rem;">One payment of $29 + tax, no subscription</li></ul>
+        <div style="margin-top:auto;text-align:center;">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:16px;color:var(--gold);">$</sup>29</div>
+          <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
+          <a href="https://buy.stripe.com/8x28wOanl0iZ1vZ2Wo48005" class="btn-more" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;position:relative;">Get Home Ground</a>
+          <p class="cta-steps" style="max-width:240px;margin-left:auto;margin-right:auto;">Pay now, then set up your app in 2 minutes.</p>
+        </div>
       </div>
     </div>
   </div>
