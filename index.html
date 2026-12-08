@@ -449,6 +449,7 @@ document.addEventListener('click', function (e) {
   <a href="#section-faq">FAQ</a>
   <a href="#section-guarantee">Guarantee</a>
   <a href="#section-coach">Your Coach</a>
+  <a href="#section-more">More Ways to Train</a>
   <a href="https://buy.stripe.com/28E7sK2UTc1HgqT68A48002" class="nav-buy">Claim a Founding Spot</a>
 </nav>
 
@@ -811,6 +812,7 @@ document.addEventListener('click', function (e) {
           <div style="font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:16px;color:var(--gold);">$</sup>39</div>
           <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
           <a href="https://buy.stripe.com/fZu7sKfHF0iZgqT8gI48004" class="btn-more" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;position:relative;">Get The Size Playbook</a>
+          <p style="margin-top:.6rem;font-size:13px;"><a href="/size-playbook/" style="color:#9A7B2E;font-weight:600;">See what's inside</a></p>
           <p class="cta-steps" style="max-width:240px;margin-left:auto;margin-right:auto;">Pay now, then set up your app in 2 minutes.</p>
         </div>
       </div>
@@ -823,6 +825,7 @@ document.addEventListener('click', function (e) {
           <div style="font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:16px;color:var(--gold);">$</sup>29</div>
           <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
           <a href="https://buy.stripe.com/8x28wOanl0iZ1vZ2Wo48005" class="btn-more" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;position:relative;">Get Home Ground</a>
+          <p style="margin-top:.6rem;font-size:13px;"><a href="/home-ground/" style="color:#9A7B2E;font-weight:600;">See what's inside</a></p>
           <p class="cta-steps" style="max-width:240px;margin-left:auto;margin-right:auto;">Pay now, then set up your app in 2 minutes.</p>
         </div>
       </div>
@@ -873,7 +876,7 @@ document.addEventListener('click', function (e) {
 <script>
 (function() {
   const links = document.querySelectorAll('.jump-nav a');
-  const sections = ['section-program','section-blocks','section-how','section-results','section-community','section-faq','section-guarantee','section-coach'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['section-program','section-blocks','section-how','section-results','section-community','section-faq','section-guarantee','section-coach','section-more'].map(id => document.getElementById(id)).filter(Boolean);
   function onScroll() {
     let current = '';
     sections.forEach(sec => {

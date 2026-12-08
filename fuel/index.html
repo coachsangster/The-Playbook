@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Numbers | Coach Sangster Fuel Calculator</title>
+<meta name="description" content="Find your daily calories and protein in under a minute. Free from Coach Sangster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0F0F0E;color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.top img{width:40px;height:40px}
+.top span{font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#C9A84C}
+h1{font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+h1 em{font-family:'Playfair Display',serif;font-style:italic;color:#C9A84C;font-weight:700}
+.lead{color:#D9D4C8;margin:12px 0 26px;font-size:16px}
+.card{background:#1A1A18;border:1px solid #2C2B27;border-radius:12px;padding:20px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;color:#D9D4C8;margin:14px 0 6px}
+label:first-child{margin-top:0}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+input,select{width:100%;background:#0F0F0E;color:#fff;border:1px solid #3A3934;border-radius:8px;padding:12px;font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:2px solid #C9A84C;border-color:#C9A84C}
+.seg{display:flex;background:#0F0F0E;border:1px solid #3A3934;border-radius:8px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;color:#D9D4C8;padding:11px 8px;font-size:15px;font-family:inherit;cursor:pointer}
+.seg button.on{background:#C9A84C;color:#0F0F0E;font-weight:700}
+.hint{font-size:12.5px;color:#A8A49A;margin-top:5px}
+.go{width:100%;margin-top:20px;background:#C9A84C;color:#0F0F0E;border:0;border-radius:8px;padding:15px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer}
+#out{display:none}
+.big{display:flex;gap:12px;margin:6px 0 4px}
+.big div{flex:1;background:#0F0F0E;border:1px solid #3A3934;border-radius:10px;padding:14px;text-align:center}
+.big b{display:block;font-size:30px;font-weight:800;color:#C9A84C}
+.big small{font-size:12.5px;color:#D9D4C8}
+.out-p{color:#D9D4C8;font-size:15px;margin-top:12px}
+.out-p strong{color:#fff}
+h2{font-size:19px;font-weight:800;margin-bottom:8px}
+ul{padding-left:18px;color:#D9D4C8;font-size:15px}
+li{margin:5px 0}
+.fine{font-size:12px;color:#A8A49A;margin-top:24px}
+a{color:#C9A84C}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="data:image/png;base64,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" alt=""><span>Coach Sangster</span></div>
+  <h1>Your <em>numbers</em></h1>
+  <p class="lead">Daily calories and protein for your goal, in under a minute.</p>
+
+  <div class="card">
+    <label>Units</label>
+    <div class="seg" id="units"><button class="on" data-v="imp" type="button">lb and ft</button><button data-v="met" type="button">kg and cm</button></div>
+
+    <label>Sex</label>
+    <div class="seg" id="sex"><button class="on" data-v="m" type="button">Male</button><button data-v="f" type="button">Female</button></div>
+
+    <label for="age">Age</label>
+    <input id="age" type="number" inputmode="numeric" min="16" max="90" placeholder="35">
+
+    <label>Height</label>
+    <div class="row" id="h-imp"><input id="ft" type="number" inputmode="numeric" placeholder="5 ft"><input id="in" type="number" inputmode="numeric" placeholder="10 in"></div>
+    <div id="h-met" style="display:none"><input id="cm" type="number" inputmode="numeric" placeholder="178 cm"></div>
+
+    <label for="wt">Weight</label>
+    <input id="wt" type="number" inputmode="decimal" placeholder="200 lb">
+
+    <label for="act">How active are you?</label>
+    <select id="act">
+      <option value="1.2">Mostly sitting, little training</option>
+      <option value="1.375">Training 2 to 3 days a week, desk job</option>
+      <option value="1.55" selected>Training 3 to 5 days a week</option>
+      <option value="1.725">Training 6 days a week, or a physical job</option>
+    </select>
+
+    <label for="goal">Your goal</label>
+    <select id="goal">
+      <option value="cut">Lose fat</option>
+      <option value="keep">Stay where I am</option>
+      <option value="build" selected>Build muscle</option>
+    </select>
+
+    <label for="gw">Goal weight (optional)</label>
+    <input id="gw" type="number" inputmode="decimal" placeholder="e.g. 185">
+    <p class="hint">Protein is set from the weight you're aiming for.</p>
+
+    <button class="go" id="calc" type="button">Show my numbers</button>
+  </div>
+
+  <div class="card" id="out">
+    <h2>Your daily targets</h2>
+    <div class="big">
+      <div><b id="kcal">0</b><small>calories a day</small></div>
+      <div><b id="pro">0</b><small>grams of protein a day</small></div>
+    </div>
+    <p class="out-p" id="explain"></p>
+    <p class="out-p"><strong>How to use it:</strong> eat close to these numbers for 3 weeks, weigh yourself a few mornings a week and watch the trend. Then adjust by about 150 calories if the trend isn't moving the way you want.</p>
+  </div>
+
+  <div class="card">
+    <h2>Don't want to count?</h2>
+    <ul>
+      <li>Protein at every meal: 2 palms</li>
+      <li>Vegetables or fruit: 2 fists, at least twice a day</li>
+      <li>Carbs: 1 to 2 cupped hands, more on training days</li>
+      <li>Fats: 1 to 2 thumbs</li>
+    </ul>
+  </div>
+
+  <p class="fine">Calories use the Mifflin-St Jeor equation, the most accurate everyday estimate for healthy adults. Every number here is a starting point, not a prescription. This is general information, not medical advice. If you have a medical condition, take medication, are pregnant or have a history of difficulty with food, talk to your doctor or a registered dietitian first.</p>
+</div>
+<script>
+var U='imp',S='m';
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v)}})}
+seg('units',function(v){U=v;document.getElementById('h-imp').style.display=v==='imp'?'flex':'none';document.getElementById('h-met').style.display=v==='met'?'block':'none';document.getElementById('wt').placeholder=v==='imp'?'200 lb':'90 kg';document.getElementById('out').style.display='none'});
+seg('sex',function(v){S=v});
+function n(id){return parseFloat(document.getElementById(id).value)}
+function r(x,s){return Math.round(x/s)*s}
+document.getElementById('calc').onclick=function(){
+  var age=n('age'),w=n('wt'),cm,kg,gw=n('gw');
+  if(U==='imp'){cm=((n('ft')||0)*12+(n('in')||0))*2.54;kg=w*0.4536}else{cm=n('cm');kg=w}
+  if(!age||!cm||!kg){alert('Fill in age, height and weight.');return}
+  var bmr=10*kg+6.25*cm-5*age+(S==='m'?5:-161);
+  var tdee=bmr*n('act');var g=document.getElementById('goal').value;
+  var k=g==='cut'?tdee*0.8:g==='build'?tdee*1.1:tdee;
+  if(g==='cut')k=Math.max(k,bmr);
+  var gwKg=gw?(U==='imp'?gw*0.4536:gw):kg;
+  var p=gwKg*2.2046*0.8;
+  document.getElementById('kcal').textContent=r(k,50).toLocaleString();
+  document.getElementById('pro').textContent=r(p,5);
+  var t={cut:'That puts you about 20% under what you burn, enough to lose fat without losing strength.',keep:'That matches roughly what you burn in a day.',build:'That puts you about 10% over what you burn, enough to build muscle without much extra fat.'};
+  document.getElementById('explain').textContent=t[g]+' Protein is about 0.8 grams per pound of '+(gw?'your goal weight.':'your bodyweight.');
+  var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
