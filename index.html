@@ -417,7 +417,7 @@ src="https://www.facebook.com/tr?id=1690944922623656&ev=PageView&noscript=1"
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="relayathletic.com"][href*="/checkout/"], a[href*="buy.stripe.com"]');
   if (!a || !window.fbq) return;
-  var challenge = a.href.indexOf('0f014f68') !== -1;
+  var challenge = a.href.indexOf('0f014f68') !== -1 || a.href.indexOf('8x2bJ0fHFghX6Qj1Sk48003') !== -1;
   fbq('track', 'InitiateCheckout', {
     content_name: challenge ? 'Ground Work Challenge' : 'The Playbook Founding',
     value: challenge ? 49 : 62,
@@ -785,9 +785,9 @@ document.addEventListener('click', function (e) {
       </div>
       <div class="challenge-price" style="text-align:center;flex-shrink:0;">
         <div style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:18px;color:var(--gold);">$</sup>49</div>
-        <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time</div>
-        <a href="https://www.relayathletic.com/c/coachsangster/checkout/0f014f68-442e-43e3-9ba1-87aee75c808c" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
-        <p class="cta-steps" style="max-width:240px">Next: create your login in Relay, the app your program lives in, then pay.</p>
+        <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
+        <a href="https://buy.stripe.com/8x2bJ0fHFghX6Qj1Sk48003" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
+        <p class="cta-steps" style="max-width:240px">Pay now, then set up your app in 2 minutes.</p>
       </div>
     </div>
   </div>
