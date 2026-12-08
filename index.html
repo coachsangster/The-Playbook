@@ -42,9 +42,11 @@ nav {
   position: sticky; top: 0; z-index: 100;
   background: var(--black);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 2rem;
+  padding: 0;
   border-bottom: 1px solid var(--border-d);
 }
+.nav-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1rem 2rem; text-decoration: none; cursor: pointer; }
+.nav-bar:hover .nav-btn { background: var(--gold-lt); }
 .nav-logo { font-family: var(--fd); font-size: 18px; color: var(--white); font-weight: 700; }
 .nav-logo span { color: var(--gold); }
 .nav-btn {
@@ -127,6 +129,8 @@ nav {
   transition: background .15s, transform .1s;
   position: relative; z-index: 1;
 }
+.btn-cta::before, .jump-nav .nav-buy::before, .sticky-cta a::before { content: ""; position: absolute; inset: -14px -16px; }
+.jump-nav .nav-buy, .sticky-cta a { position: relative; }
 .btn-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
 .hero-fine { margin-top: .875rem; font-size: 12px; color: #444440; letter-spacing: .06em; text-transform: uppercase; position: relative; z-index: 1; }
 
@@ -232,7 +236,10 @@ footer p { font-size: 12px; color: #333330; }
 footer a { color: #555550; text-decoration: none; }
 
 @media (max-width: 640px) {
-  nav { padding: .875rem 1.25rem; }
+  nav { padding: 0; }
+  .nav-bar { padding: .875rem 1.25rem; gap: .75rem; }
+  .nav-logo, .nav-btn { white-space: nowrap; }
+  .nav-btn { padding: 9px 14px; letter-spacing: .05em; }
   .hero { padding: 3.5rem 1.25rem 3rem; }
   .wrap { padding: 3.5rem 1.25rem; }
   .wrap-full { padding: 3.5rem 1.25rem; }
@@ -408,7 +415,7 @@ src="https://www.facebook.com/tr?id=1690944922623656&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <script>
 document.addEventListener('click', function (e) {
-  var a = e.target.closest('a[href*="relayathletic.com"][href*="/checkout/"]');
+  var a = e.target.closest('a[href*="relayathletic.com"][href*="/checkout/"], a[href*="buy.stripe.com"]');
   if (!a || !window.fbq) return;
   var challenge = a.href.indexOf('0f014f68') !== -1;
   fbq('track', 'InitiateCheckout', {
@@ -423,8 +430,10 @@ document.addEventListener('click', function (e) {
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">The <span>Playbook</span></div>
-  <a href="#buy" class="nav-btn">Claim a Founding Spot</a>
+  <a href="https://buy.stripe.com/28E7sK2UTc1HgqT68A48002" class="nav-bar" aria-label="Claim a Founding Spot">
+    <div class="nav-logo">The <span>Playbook</span></div>
+    <span class="nav-btn">Claim a Founding Spot</span>
+  </a>
 </nav>
 
 <!-- JUMP NAV -->
@@ -437,7 +446,7 @@ document.addEventListener('click', function (e) {
   <a href="#section-faq">FAQ</a>
   <a href="#section-guarantee">Guarantee</a>
   <a href="#section-coach">Your Coach</a>
-  <a href="#buy" class="nav-buy">Claim a Founding Spot</a>
+  <a href="https://buy.stripe.com/28E7sK2UTc1HgqT68A48002" class="nav-buy">Claim a Founding Spot</a>
 </nav>
 
 <!-- HERO -->
@@ -840,6 +849,7 @@ document.addEventListener('click', function (e) {
   window.addEventListener('scroll', onScroll, { passive: true });
   links.forEach(a => {
     a.addEventListener('click', function(e) {
+      if (this.getAttribute('href').charAt(0) !== '#') return;
       e.preventDefault();
       const target = document.querySelector(this.getAttribute('href'));
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
