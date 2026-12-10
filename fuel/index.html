@@ -41,6 +41,18 @@ ul{padding-left:18px;color:#D9D4C8;font-size:15px}
 li{margin:5px 0}
 .fine{font-size:12px;color:#A8A49A;margin-top:24px}
 a{color:#C9A84C}
+.copy{margin-top:18px;border-top:1px solid #2C2B27;padding-top:16px}
+.copy h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.copy p{color:#D9D4C8;font-size:14.5px;margin-bottom:10px}
+.copy .em{display:flex;gap:8px}
+.copy .em input{flex:1}
+.copy .em button{background:#C9A84C;color:#0F0F0E;border:0;border-radius:8px;padding:0 14px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.copy .em button:disabled{opacity:.6;cursor:default}
+.copy .tick{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;font-weight:500;color:#D9D4C8}
+.copy .tick input{width:18px;height:18px;accent-color:#C9A84C}
+.copy .small{font-size:12.5px;color:#A8A49A;margin:6px 0 0}
+.copy .msg{font-size:15px;font-weight:700;color:#C9A84C;margin-top:10px;display:none}
+.copy .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -105,6 +117,15 @@ fbq('init','1690944922623656');fbq('track','PageView');fbq('track','ViewContent'
     </div>
     <p class="out-p" id="explain"></p>
     <p class="out-p"><strong>How to use it:</strong> eat close to these numbers for 3 weeks, weigh yourself a few mornings a week and watch the trend. Then adjust by about 150 calories if the trend isn't moving the way you want.</p>
+    <form class="copy" id="copy" novalidate>
+      <h3>Want a copy of this?</h3>
+      <p>I'll email your numbers so they're there when you need them.</p>
+      <div class="em"><input id="cemail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required><button id="csend" type="submit">Email me my numbers</button></div>
+      <div class="hp" aria-hidden="true"><label for="cweb">Leave this empty</label><input id="cweb" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="tick"><input id="ctips" type="checkbox"> Send me free training tips too</label>
+      <p class="small">No spam. Unsubscribe anytime.</p>
+      <p class="msg" id="cmsg"></p>
+    </form>
   </div>
 
   <div class="card">
@@ -140,7 +161,26 @@ document.getElementById('calc').onclick=function(){
   document.getElementById('pro').textContent=r(p,5);
   var t={cut:'That puts you about 20% under what you burn, enough to lose fat without losing strength.',keep:'That matches roughly what you burn in a day.',build:'That puts you about 10% over what you burn, enough to build muscle without much extra fat.'};
   document.getElementById('explain').textContent=t[g]+' Protein is about 0.8 grams per pound of '+(gw?'your goal weight.':'your bodyweight.');
+  LAST={kcal:r(k,50),protein:r(p,5),goal:g,basis:gw?'goal':'body'};
+  var cm=document.getElementById('cmsg'),cb=document.getElementById('csend');cm.style.display='none';cb.disabled=false;cb.textContent='Email me my numbers';
   var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
+};
+var LAST=null,HOOK='https://hooks.zapier.com/hooks/catch/28270998/fsQt5yYxfxpINdxN/',KIT='https://app.kit.com/forms/10313810/subscriptions';
+document.getElementById('copy').onsubmit=function(e){
+  e.preventDefault();
+  var em=document.getElementById('cemail').value.trim(),cm=document.getElementById('cmsg'),cb=document.getElementById('csend');
+  if(!LAST)return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){cm.textContent='Enter a valid email.';cm.style.display='block';return}
+  cb.disabled=true;cb.textContent='Sending...';
+  var body=new URLSearchParams({email:em,kcal:LAST.kcal,protein:LAST.protein,goal:LAST.goal,basis:LAST.basis,website:document.getElementById('cweb').value});
+  var jobs=[fetch(HOOK,{method:'POST',mode:'no-cors',body:body})];
+  if(document.getElementById('ctips').checked){jobs.push(fetch(KIT,{method:'POST',mode:'no-cors',body:new URLSearchParams({email_address:em})}).catch(function(){}))}
+  Promise.all(jobs).then(function(){
+    cm.textContent='Sent. Check your inbox.';cm.style.display='block';cb.textContent='Sent';
+    try{fbq('track','Lead',{content_name:'Fuel calculator results'})}catch(x){}
+  }).catch(function(){
+    cm.textContent="That didn't go through. Try again in a minute.";cm.style.display='block';cb.disabled=false;cb.textContent='Email me my numbers';
+  });
 };
 </script>
 <script>(function(){var d=0;document.getElementById('calc').addEventListener('click',function(){if(d)return;d=1;try{fbq('trackCustom','CalculatorUsed')}catch(e){}})})();</script>
