@@ -418,12 +418,12 @@ src="https://www.facebook.com/tr?id=1690944922623656&ev=PageView&noscript=1"
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="relayathletic.com"][href*="/checkout/"], a[href*="buy.stripe.com"]');
   if (!a || !window.fbq) return;
-  var challenge = a.href.indexOf('0f014f68') !== -1 || a.href.indexOf('8x2bJ0fHFghX6Qj1Sk48003') !== -1;
+  var challenge = a.href.indexOf('0f014f68') !== -1 || a.href.indexOf('8x2bJ0fHFghX6Qj1Sk48003') !== -1 || a.href.indexOf('6oU3cu8fdc1H0rV9kM4800c') !== -1;
   var size = a.href.indexOf('fZu7sKfHF0iZgqT8gI48004') !== -1;
   var home = a.href.indexOf('8x28wOanl0iZ1vZ2Wo48005') !== -1;
   fbq('track', 'InitiateCheckout', {
     content_name: size ? 'The Size Playbook' : home ? 'Homegrown' : challenge ? 'Ground Work Challenge' : 'The Playbook Founding',
-    value: size ? 39 : home ? 29 : challenge ? 49 : 62,
+    value: size ? 39 : home ? 29 : challenge ? 29 : 62,
     currency: 'CAD'
   });
 });
@@ -788,12 +788,12 @@ document.addEventListener('click', function (e) {
         <span class="eyebrow">Not ready for monthly?</span>
         <h2 style="font-size:clamp(20px,3vw,28px);margin-bottom:.5rem;">Start with the 28-day Challenge</h2>
         <p style="font-size:15px;color:var(--muted);line-height:1.65;">28 days. Three strength days plus two bonus days a week. Two weeks to find your real numbers, two weeks to start building on them. One payment, no subscription.</p>
-        <p style="font-size:15px;color:var(--off-black);line-height:1.65;margin-top:.5rem;font-weight:600;">Move up to The Playbook after and your $49 comes off your first month.</p>
+        <p style="font-size:15px;color:var(--off-black);line-height:1.65;margin-top:.5rem;font-weight:600;">Move up to The Playbook after and your $29 comes off your first month.</p>
       </div>
       <div class="challenge-price" style="text-align:center;flex-shrink:0;">
-        <div style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:18px;color:var(--gold);">$</sup>49</div>
+        <div style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;color:var(--off-black);line-height:1;"><sup style="font-size:18px;color:var(--gold);">$</sup>29</div>
         <div style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">CAD one time + tax</div>
-        <a data-gate="The Challenge" href="https://buy.stripe.com/8x2bJ0fHFghX6Qj1Sk48003" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
+        <a data-gate="The Challenge" href="https://buy.stripe.com/6oU3cu8fdc1H0rV9kM4800c" style="display:inline-block;background:var(--off-black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:3px;text-decoration:none;">Start the Challenge</a>
         <p class="cta-steps" style="max-width:240px">Pay now, then set up your app in 2 minutes.</p>
       </div>
     </div>
