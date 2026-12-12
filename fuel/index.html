@@ -156,11 +156,11 @@ document.getElementById('calc').onclick=function(){
   var k=g==='cut'?tdee*0.8:g==='build'?tdee*1.1:tdee;
   if(g==='cut')k=Math.max(k,bmr);
   var gwKg=gw?(U==='imp'?gw*0.4536:gw):kg;
-  var p=gwKg*2.2046*0.8;
+  var p=gwKg*2.2046*0.7;
   document.getElementById('kcal').textContent=r(k,50).toLocaleString();
   document.getElementById('pro').textContent=r(p,5);
   var t={cut:'That puts you about 20% under what you burn, enough to lose fat without losing strength.',keep:'That matches roughly what you burn in a day.',build:'That puts you about 10% over what you burn, enough to build muscle without much extra fat.'};
-  document.getElementById('explain').textContent=t[g]+' Protein is about 0.8 grams per pound of '+(gw?'your goal weight.':'your bodyweight.');
+  document.getElementById('explain').textContent=t[g]+' Protein is about 0.7 grams per pound of '+(gw?'your goal weight.':'your bodyweight.');
   LAST={kcal:r(k,50),protein:r(p,5),goal:g,basis:gw?'goal':'body'};
   var cm=document.getElementById('cmsg'),cb=document.getElementById('csend');cm.style.display='none';cb.disabled=false;cb.textContent='Email me my numbers';
   var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
