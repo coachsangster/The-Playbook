@@ -1,5 +1,5 @@
 import os, html
-HEAD_TRACK = open('index.html').read().split('<meta charset')[0].split('<head>')[1]
+HEAD_TRACK = open('playbook/index.html').read().split('<meta charset')[0].split('<head>')[1]
 PIXEL = """<script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1690944922623656');fbq('track','PageView');fbq('track','ViewContent',{content_name:'%s',value:%d,currency:'CAD'});
@@ -193,7 +193,7 @@ def build(slug, d):
 <section class="dark final"><div class="w"><h2>Ready for <em>14 weeks</em> that add up?</h2><div class="price"><sup>$</sup>{pr}</div><div class="pnote">CAD + tax · one payment</div>
 <a class="cta" href="{L}">Get {esc(n)}</a><p class="small">Pay now, then set up your app in 2 minutes.</p>
 <p class="fine">Final sale. General training guidance for healthy adults, not medical advice. Check with your doctor before starting a new program.</p></div></section>
-<div class="foot">Want coaching that keeps going year-round? <a href="/">See The Playbook</a></div>
+<div class="foot">Want coaching that keeps going year-round? <a href="/playbook/">See The Playbook</a></div>
 <div class="sticky" id="sticky"><div>{esc(n)}<small>${pr} + tax · one payment</small></div><a href="{L}">Get it</a></div>
 <script>(function(){{var h=document.getElementById('hero-cta'),s=document.getElementById('sticky');function f(){{var r=h.getBoundingClientRect();s.classList.toggle('on',r.bottom<0)}}addEventListener('scroll',f,{{passive:true}});f()}})();</script>
 </body></html>"""
