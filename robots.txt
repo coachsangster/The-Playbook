@@ -1,0 +1,6 @@
+# Thank-you pages are hidden with a noindex tag, not here: Google has to read a page to see the tag.
+User-agent: *
+Disallow: /free/
+Disallow: /guides/
+
+Sitemap: https://coachsangster.com/sitemap.xml

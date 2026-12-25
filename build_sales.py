@@ -56,7 +56,7 @@ P = {
 
  "strength-block": dict(
   name="The Strength Block", price=39, link="https://buy.stripe.com/14A9AS2UTaXDdeHcwY48006",
-  title="The Strength Block | 14 Weeks to a Stronger Squat, Bench and Deadlift | Coach Sangster",
+  title="The Strength Block | 14-Week Strength Program | Coach Sangster",
   desc="14 weeks built to get you stronger on squat, bench and deadlift. 4 or 6 days a week in a commercial gym. $39 + tax, one payment.",
   hero="/img/strength_hero.jpg", img2="/img/strength_squat.jpg", img3="/img/strength_bench.jpg",
   kick="The Strength Block",
@@ -163,7 +163,7 @@ def build(slug, d):
     why = "".join(f"<p>{esc(x)}</p>" for x in d['why'])
     return f"""<!DOCTYPE html>
 <html lang="en"><head>{HEAD_TRACK}<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{d['title']}</title><meta name="description" content="{d['desc']}">
+<title>{d['title']}</title><meta name="description" content="{d['desc']}"><link rel="canonical" href="https://coachsangster.com/{slug}/">
 <meta property="og:title" content="{n} | Coach Sangster"><meta property="og:description" content="{d['desc']}"><meta property="og:image" content="https://coachsangster.com{d['hero']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -193,7 +193,7 @@ def build(slug, d):
 <section class="dark final"><div class="w"><h2>Ready for <em>14 weeks</em> that add up?</h2><div class="price"><sup>$</sup>{pr}</div><div class="pnote">CAD + tax · one payment</div>
 <a class="cta" href="{L}">Get {esc(n)}</a><p class="small">Pay now, then set up your app in 2 minutes.</p>
 <p class="fine">Final sale. General training guidance for healthy adults, not medical advice. Check with your doctor before starting a new program.</p></div></section>
-<div class="foot">Want coaching that keeps going year-round? <a href="/playbook/">See The Playbook</a></div>
+<div class="foot">Want a coach in your corner? <a href="/#apply">Apply for online 1:1</a><br>Not ready for that? <a href="/playbook/">See The Playbook</a></div>
 <div class="sticky" id="sticky"><div>{esc(n)}<small>${pr} + tax · one payment</small></div><a href="{L}">Get it</a></div>
 <script>(function(){{var h=document.getElementById('hero-cta'),s=document.getElementById('sticky');function f(){{var r=h.getBoundingClientRect();s.classList.toggle('on',r.bottom<0)}}addEventListener('scroll',f,{{passive:true}});f()}})();</script>
 </body></html>"""
